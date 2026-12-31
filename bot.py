@@ -929,8 +929,8 @@ async def on_app_command_error(interaction: discord.Interaction, error: app_comm
 
 class KeepAlive(BaseHTTPRequestHandler):
     def do_GET(self, body: bool = True):
-        ready = bot.is_ready()
-        data = f"{BOT_NAME} : {'en ligne' if ready else 'démarrage'}".encode()
+        state = "en ligne" if bot.is_ready() else "démarrage" if TOKEN else "en attente du token"
+        data = f"{BOT_NAME} : {state}".encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
@@ -950,7 +950,9 @@ def main() -> None:
     threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", port), KeepAlive).serve_forever, daemon=True).start()
     log(f"→ Page web ouverte sur le port {port}")
     if not TOKEN:
-        raise SystemExit("❌ Ajoute la variable DISCORD_BOT_TOKEN dans Render → Environment.")
+        # Render redémarre le service dès que la variable est ajoutée.
+        log("⏳ En attente : ajoute la variable DISCORD_BOT_TOKEN dans Render → Environment.")
+        threading.Event().wait()
     try:
         bot.run(TOKEN)
     except discord.LoginFailure:
