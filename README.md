@@ -2,6 +2,8 @@
 
 Bot Discord de la communauté UEFN France : `/setup` crée les rôles, les salons, les permissions et les messages.
 
+La catégorie **L'INDUSTRIE** (vocaux) est invisible, sauf pour le rôle **🏭 French Worker**, que tu donnes à la main, et pour les admins.
+
 ## 1. Discord
 
 1. [Portail développeur](https://discord.com/developers/applications) → **New Application** → `FR Mapping`.

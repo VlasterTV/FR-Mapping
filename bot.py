@@ -43,6 +43,7 @@ R_ADMIN = "👑 Admin"
 R_MODO = "🛡️ Modérateur"
 R_CONFIRME = "💎 Créateur Confirmé"
 R_CREATEUR = "🎮 Créateur"
+R_WORKER = "🏭 French Worker"  # ouvre L'INDUSTRIE, à donner à la main
 R_UNVERIFIED = "🌑 Non vérifié"
 
 # --- Couleurs, reprises du logo ---
@@ -494,6 +495,7 @@ def role_specs():
         (R_MODO, C_ORANGE, modo, True),
         (R_CONFIRME, C_BLEU, membre, True),
         (R_CREATEUR, C_CLAIR, membre, True),
+        (R_WORKER, C_ORANGE, discord.Permissions.none(), False),
         (R_UNVERIFIED, C_GRIS, discord.Permissions.none(), False),
     ]
 
@@ -520,6 +522,11 @@ def layout(mode):
         (CAT_SUPPORT, mode["read"], [("text", CH_TICKET, None)]),
         ("🔊・VOCAUX", mode["talk"], [
             ("voice", "├🎙️・Général", None), ("voice", "├💻・Co-working", None), ("voice", "╰🧪・Playtest", None),
+        ]),
+        ("🏭・L'INDUSTRIE", mode["industrie"], [
+            ("voice", "├⚙️・La Salle des Machines", None), ("voice", "├🔥・La Fonderie", None),
+            ("voice", "├🔩・L'Atelier", None), ("voice", "├🌙・L'Équipe de Nuit", None),
+            ("voice", "├💼・Le Bureau du Patron", None), ("voice", "╰☕・La Pause Café", None),
         ]),
         ("🔐・STAFF", mode["staff"], [
             ("text", CH_STAFF, None), ("text", CH_LOGS, None), ("voice", "╰🔊・Vocal Staff", None),
@@ -656,6 +663,12 @@ async def build_server(guild: discord.Guild, author: discord.Member) -> None:
         "read": {everyone: hidden, roles[R_CREATEUR]: read, roles[R_CONFIRME]: read, **staff},
         "talk": {everyone: hidden, roles[R_CREATEUR]: talk, roles[R_CONFIRME]: talk, **staff},
         "staff": {everyone: hidden, **staff},
+        # Le rôle n'a aucune permission : tout est donné ici, donc il marche même sans le rôle Créateur.
+        "industrie": {everyone: hidden, roles[R_WORKER]: PO(
+            view_channel=True, connect=True, speak=True, stream=True, use_voice_activation=True,
+            send_messages=True, read_message_history=True, attach_files=True, embed_links=True,
+            add_reactions=True,
+        )},
     }
 
     # 3. Catégories et salons
