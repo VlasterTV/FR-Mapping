@@ -20,7 +20,9 @@ Les 750 heures gratuites par mois sont partagées entre tous les services d'un m
 ## 3. Ping toutes les 5 minutes
 
 Render endort un service gratuit après 15 minutes sans visite.
-[UptimeRobot](https://dashboard.uptimerobot.com) → **New monitor** → **HTTP(s)** → l'adresse `https://….onrender.com` du service → **5 minutes**.
+[UptimeRobot](https://dashboard.uptimerobot.com) → **New monitor** → **Keyword** → l'adresse `https://….onrender.com` du service → mot-clé `FR Mapping` → **Start incident when keyword does not exist** → **5 minutes**.
+
+Ne prends pas le type HTTP(s) : en gratuit il envoie des requêtes `HEAD`, et elles n'ont pas réveillé le service quand il s'est arrêté.
 
 ## 4. Inviter et installer
 
